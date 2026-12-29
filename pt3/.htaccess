@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Web path of this project folder.
+# LRGS: http://lrgs.ftsm.ukm.my/users/a221160/pt3/
+# Local Laragon (http://localhost/pt3/): change this line to RewriteBase /pt3/
+RewriteBase /users/a221160/pt3/
+
+# Serve real files (images, css) and folders directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Everything else goes to the front controller: index.php?url=controller/method/params
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
